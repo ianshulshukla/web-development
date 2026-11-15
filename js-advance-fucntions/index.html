@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Exercise - All Solutions</title>
+    <style>
+        .grow-btn {
+            font-size: 16px;
+            padding: 10px 20px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .double-size {
+            font-size: 32px;
+            padding: 20px 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="grow-btn" onclick="growButtonQ3(this)">Q3: Grow (onclick)</button>
+    <button id="q4-btn" class="grow-btn">Q4: Grow (addEventListener)</button>
+
+    <script>
+        const multiply = function(num1, num2) {
+            return num1 * num2;
+        };
+        console.log('Q1 Multiply (5 * 6):', multiply(5, 6));
+
+        function runTwice(inputFunction) {
+            inputFunction();
+            inputFunction();
+        }
+        runTwice(() => console.log('Q2: Running twice!'));
+
+        function growButtonQ3(buttonElement) {
+            setTimeout(() => {
+                buttonElement.classList.add('double-size');
+            }, 2000);
+        }
+
+        const q4Button = document.querySelector('#q4-btn');
+        q4Button.addEventListener('click', () => {
+            setTimeout(() => {
+                q4Button.classList.add('double-size');
+            }, 2000);
+        });
+
+        function sumArray(numbers) {
+            let sum = 0;
+            numbers.forEach((num) => {
+                sum += num;
+            });
+            return sum;
+        }
+        console.log('Q5 Sum of [1, 2, 3, 4, 5]:', sumArray([1, 2, 3, 4, 5]));
+
+        function getSquares(numbers) {
+            return numbers.map((num) => num * num);
+        }
+        console.log('Q6 Squares of [1, 2, 3, 4, 5]:', getSquares([1, 2, 3, 4, 5]));
+    </script>
+
+</body>
+</html>
